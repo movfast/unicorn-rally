@@ -30,6 +30,7 @@ Everything is plain HTML, CSS and JavaScript. There are no libraries and no buil
 | Jump | Space | JUMP button |
 | Shoot | Click or hold the mouse (or hold F) | Tap where you want to shoot |
 | Sound on/off | M | 🔊 button |
+| How to play | H (Esc closes) | ? button |
 
 ## Two players
 

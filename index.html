@@ -100,6 +100,16 @@
     </div>
   </div>
   <button id="mute" title="Sound on/off (M)">🔊</button>
+  <button id="help" title="How to play (H)" aria-label="How to play" aria-haspopup="dialog">?</button>
+
+  <div id="helpPanel" class="panel hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="card help-card">
+      <h2 id="helpTitle">How to play</h2>
+      <p class="help-mode" id="helpMode"></p>
+      <div id="helpBody"></div>
+      <button class="btn small" id="helpClose">Got it!</button>
+    </div>
+  </div>
 </div>
 <div id="rotate">Turn your device sideways to play 🦄</div>
 

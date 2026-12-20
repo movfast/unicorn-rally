@@ -1240,6 +1240,8 @@ addEventListener('keydown', e => {
   const k = e.key.toLowerCase();
   if ([' ', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright', 'pageup', 'pagedown'].includes(k) || (k === 'enter' && state !== 'menu')) e.preventDefault();
   if (k === 'm') { toggleMute(); return; }
+  if (k === 'h' || (k === 'escape' && helpOpen)) { if (!e.repeat) helpOpen ? closeHelp() : openHelp(); return; }
+  if (helpOpen) { if (k === 'enter' || k === ' ') { e.preventDefault(); closeHelp(); } return; }
   if (state === 'menu' && (k === 'arrowleft' || k === 'arrowright')) {
     const ids = HighScores.DIFFICULTIES.map(d => d.id), i = ids.indexOf(difficultyId);
     setDifficulty(ids[clamp(i + (k === 'arrowright' ? 1 : -1), 0, ids.length - 1)]);
@@ -1286,11 +1288,97 @@ function goToMenu() {
 }
 document.getElementById('againBtn').addEventListener('click', goToMenu);
 
+// ================= help =================
+// The "?" button explains the game for the mode you're in: 1 or 2 players, keyboard or tablet.
+// While it is open during a race, the game is paused.
+let helpOpen = false;
+const kbd = (...keys) => keys.map(x => '<kbd>' + x + '</kbd>').join(' ');
+function helpHTML() {
+  const touch = isTouch || matchMedia('(pointer:coarse)').matches;
+  const two = numPlayers === 2;
+  const diff = HighScores.difficulty(difficultyId);
+  let controls;
+  if (!two && !touch) controls = `
+    <ul>
+      <li><b>Steer</b> between the 3 lanes: ${kbd('↑', '↓')} or ${kbd('W', 'S')}</li>
+      <li><b>Jump:</b> ${kbd('Space')}</li>
+      <li><b>Aim</b> with the mouse. <b>Shoot:</b> click, or hold the mouse button (or ${kbd('F')}) to keep shooting</li>
+      <li><b>Sound</b> on/off: ${kbd('M')} · <b>Help:</b> ${kbd('H')}</li>
+    </ul>`;
+  else if (!two) controls = `
+    <ul>
+      <li><b>Steer:</b> the ▲ ▼ buttons on the left</li>
+      <li><b>Jump:</b> the big JUMP button on the right</li>
+      <li><b>Shoot:</b> tap the fruit. Keep your finger down to keep shooting and drag to aim</li>
+    </ul>`;
+  else if (!touch) controls = `
+    <table>
+      <tr><th></th><th class="p1">Player 1 (top)</th><th class="p2">Player 2 (bottom)</th></tr>
+      <tr><td>Steer</td><td>${kbd('W', 'S')}</td><td>${kbd('↑', '↓')}</td></tr>
+      <tr><td>Shoot (hold)</td><td>${kbd('D')}</td><td>${kbd('→')}</td></tr>
+      <tr><td>Aim up / down (hold)</td><td>${kbd('Q', 'E')}</td><td>${kbd(',', '.')} or ${kbd('PgUp', 'PgDn')}</td></tr>
+      <tr><td>Jump</td><td>${kbd('Space')}</td><td>${kbd('Enter')}</td></tr>
+    </table>
+    <ul>
+      <li>The dotted line in your color shows where Capy's bubbles will fly. The mouse is not used.</li>
+      <li><b>Sound</b> on/off: ${kbd('M')} · <b>Help:</b> ${kbd('H')}</li>
+    </ul>`;
+  else controls = `
+    <ul>
+      <li><span class="p1"><b>Player 1</b></span> (top half) uses the <span class="p1">pink buttons on the left</span>; <span class="p2"><b>Player 2</b></span> (bottom half) uses the <span class="p2">blue buttons on the right</span>.</li>
+      <li><b>▲ ▼</b> steer between lanes, <b>JUMP</b> jumps, hold <b>SHOOT</b> to keep shooting.</li>
+      <li><b>Aim:</b> touch a spot in your own half of the screen. Capy aims there and shoots. The dotted line shows your aim.</li>
+    </ul>`;
+  const goal = two
+    ? 'Race your friend and the three animal rivals (Piggy, Froggo and Ducky) to the finish line, about 1100 m. There are 5 racers. The race ends when both players have crossed the line.'
+    : 'Race the three animal rivals (Piggy, Froggo and Ducky) to the finish line, about 1100 m. Finish 1st for ⭐⭐⭐, 2nd for ⭐⭐, 3rd or 4th for ⭐.';
+  const jumpKey = touch ? 'JUMP' : two ? 'your jump key' : 'Space';
+  return `
+    <h3>🏁 Goal</h3><p>${goal}</p>
+    <h3>🎮 Controls</h3>${controls}
+    <h3>🍎 Fruit</h3>
+    <ul>
+      <li>Capy spits bubbles at fruit that pops out of the bushes above and below the road: 🍎 10 · 🍌 15 (gone fast!) · 🍓 20 · 🍉 30 (needs 2 hits) · ⭐ golden apple 100</li>
+      <li>🌶️ <b>Don't shoot the chili!</b> −20 points, Capy sneezes and you slow down.</li>
+      <li><b>Combo:</b> hit fruit in a row for up to ×5 points. Let a fruit get away and the combo resets.${two ? ' Either player can splat any fruit, so be quick!' : ''}</li>
+    </ul>
+    <h3>🌈 Rainbow Dash</h3>
+    <ul><li>Splatted fruit fills your Rainbow Meter. When it's full you get a Rainbow Dash: a big speed boost that smashes through rocks and sheep.</li></ul>
+    <h3>🐑 On the road</h3>
+    <ul>
+      <li><b>Sheep</b> cover the whole road: press ${jumpKey} to jump over them for +25.</li>
+      <li><b>Rocks</b> make you stumble. <b>Puddles</b> slow you down. Steer around them or jump.</li>
+    </ul>
+    <h3>🏆 Difficulty & high scores</h3>
+    <ul><li>Now playing on <b>${diff.label}</b>. Harder levels have faster rivals. Each level has its own top 10, with your score, time and place.${two ? ' Both players can get on the list.' : ''}</li></ul>`;
+}
+function openHelp() {
+  helpOpen = true;
+  for (const p of players) { p.shootHeld = p.aimUpHeld = p.aimDownHeld = false; p.btnShoot = 0; }
+  shootPointers.clear();
+  const touch = isTouch || matchMedia('(pointer:coarse)').matches;
+  document.getElementById('helpMode').textContent = (numPlayers === 2 ? '2 players' : '1 player') + ' · ' + (touch ? 'tablet' : 'keyboard');
+  document.getElementById('helpBody').innerHTML = helpHTML(); // fixed text only, no player input
+  document.getElementById('helpPanel').classList.remove('hidden');
+  document.querySelector('#helpPanel .card').scrollTop = 0; // always start at the top (Goal, Controls)
+  document.getElementById('helpClose').focus({ preventScroll: true });
+}
+function closeHelp() {
+  helpOpen = false;
+  document.getElementById('helpPanel').classList.add('hidden');
+  document.getElementById('helpClose').blur();
+}
+document.getElementById('help').addEventListener('click', e => { e.stopPropagation(); initAudio(); helpOpen ? closeHelp() : openHelp(); });
+document.getElementById('helpClose').addEventListener('click', closeHelp);
+document.getElementById('helpPanel').addEventListener('click', e => { if (e.target.id === 'helpPanel') closeHelp(); });
+
 // ================= loop =================
 let last = performance.now();
 function loop(now) {
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
-  update(dt); render();
+  // the race pauses while the help panel is open
+  if (!helpOpen || state === 'menu' || state === 'results') update(dt);
+  render();
   requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);

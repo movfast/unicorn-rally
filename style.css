@@ -93,3 +93,23 @@ h2{margin:.1em 0 .2em;font-size:2.4em;color:#d6336c}
 #p2Down{right:1.5%;top:78%}
 #p2Jump{right:8.5%;top:61%}
 #p2Shoot{right:8.5%;top:78%}
+
+/* help button + panel */
+#help{position:absolute;right:calc(1% + 2.6em);bottom:1.5%;font:inherit;font-size:1.4em;font-weight:bold;width:1.75em;height:1.75em;line-height:1;
+  background:rgba(255,255,255,.7);color:#b55cff;border:0;border-radius:50%;cursor:pointer;z-index:5}
+#help:hover,#mute:hover{background:#fff}
+#helpPanel{z-index:20;background:rgba(50,20,70,.55)}
+.help-card{text-align:left}
+.help-card h2{text-align:center}
+.help-mode{text-align:center;margin:-.2em 0 .8em;color:#8a6a9a;font-weight:bold}
+.help-card h3{margin:.9em 0 .35em;color:#c2255c;font-size:1.15em}
+.help-card ul{margin:0;padding-left:1.3em;line-height:1.45}
+.help-card li{margin:.15em 0}
+.help-card table{border-collapse:separate;border-spacing:0 .25em;width:100%}
+.help-card th{text-align:left;font-size:.85em;color:#8a6a9a;font-weight:normal;padding:0 .5em}
+.help-card td{background:#fff0f7;padding:.3em .5em}
+.help-card td:first-child{border-radius:.6em 0 0 .6em;font-weight:bold;color:#7a4b8f}
+.help-card td:last-child{border-radius:0 .6em .6em 0}
+.help-card .p1{color:#d6336c}.help-card .p2{color:#1971c2}
+.help-card kbd{display:inline-block;background:#fff;border:.1em solid #e0c3ef;border-bottom-width:.2em;border-radius:.35em;padding:0 .35em;font:inherit;font-size:.9em;color:#4a2a5e}
+.help-card .btn{display:block;margin:1em auto 0}
