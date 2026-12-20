@@ -81,18 +81,16 @@ h2{margin:.1em 0 .2em;font-size:2.4em;color:#d6336c}
 /* touch buttons: 1 player uses .one; 2 players use .p1 (left, top half) and .p2 (right, bottom half) */
 #touch .tset.p1,#touch .tset.p2,#touch.two .tset.one{display:none}
 #touch.two .tset.p1,#touch.two .tset.p2{display:block}
-#touch .tset.p1 button,#touch .tset.p2 button{width:3.6em;height:3.6em;bottom:auto;font-size:1.2em}
-#touch .tset button.act{font-size:.72em;width:5.4em;height:5.4em}
+/* each player's buttons sit in one grid so they never overlap, whatever the screen size */
+#touch.two .tset.p1,#touch.two .tset.p2{display:grid;position:absolute;grid-template-columns:auto auto;grid-template-rows:auto auto;gap:.7em;align-items:center}
+#touch.two .tset.p1{left:1.5%;top:13%}
+#touch.two .tset.p2{right:1.5%;top:60%}
+#touch .tset.p1 button,#touch .tset.p2 button{position:static;width:3.8em;height:3.8em;font-size:1.2em}
+#touch .tset button.act{font-size:.95em;width:5em;height:5em;grid-row:1 / 3}
 #touch .tset.p1 button{background:rgba(255,94,168,.5)}
 #touch .tset.p2 button{background:rgba(51,154,240,.5)}
-#p1Up{left:1.5%;top:13%}
-#p1Down{left:1.5%;top:31%}
-#p1Jump{left:8.5%;top:13%}
-#p1Shoot{left:8.5%;top:31%}
-#p2Up{right:1.5%;top:61%}
-#p2Down{right:1.5%;top:78%}
-#p2Jump{right:8.5%;top:61%}
-#p2Shoot{right:8.5%;top:78%}
+#p1Up{grid-column:1;grid-row:1}#p1Down{grid-column:1;grid-row:2}#p1Jump{grid-column:2}
+#p2Up{grid-column:2;grid-row:1}#p2Down{grid-column:2;grid-row:2}#p2Jump{grid-column:1}
 
 /* help button + panel */
 #help{position:absolute;right:calc(1% + 2.6em);bottom:1.5%;font:inherit;font-size:1.4em;font-weight:bold;width:1.75em;height:1.75em;line-height:1;

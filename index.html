@@ -25,7 +25,7 @@
         <div><b class="p1">Player 1</b> (top)<br>Steer W / S · Shoot D<br>Aim Q / E · Jump Space</div>
         <div><b class="p2">Player 2</b> (bottom)<br>Steer ↑ ↓ · Shoot →<br>Aim , / . · Jump Enter</div>
         <div class="span">Hold the aim keys to tilt the dotted aim line up or down. Don't hit the chilies!</div>
-        <div class="span"><b>On a tablet:</b> Player 1 uses the pink buttons on the left, Player 2 the blue buttons on the right. Touch your half of the screen to aim and shoot.</div>
+        <div class="span"><b>On a tablet:</b> Player 1 uses the pink buttons on the left, Player 2 the blue buttons on the right. Touch your half of the screen to aim and shoot; keep your finger down to keep shooting.</div>
       </div>
       <div class="fruits">
         <span>🍎 10</span><span>🍌 15 (fast!)</span><span>🍓 20</span><span>🍉 30 (2 hits)</span><span>⭐ Golden 100</span><span>🌶️ Don't shoot!</span>
@@ -85,18 +85,17 @@
       <button id="bDown">▼</button>
       <button id="bJump">JUMP</button>
     </div>
-    <!-- 2 players: each player gets their own buttons, Player 1 left (top half), Player 2 right (bottom half) -->
+    <!-- 2 players: each player gets their own buttons, Player 1 left (top half), Player 2 right (bottom half).
+         Shooting is done by touching your own half of the screen. -->
     <div class="tset p1">
       <button id="p1Up" aria-label="Player 1 up">▲</button>
       <button id="p1Down" aria-label="Player 1 down">▼</button>
       <button id="p1Jump" class="act">JUMP</button>
-      <button id="p1Shoot" class="act">SHOOT</button>
     </div>
     <div class="tset p2">
       <button id="p2Up" aria-label="Player 2 up">▲</button>
       <button id="p2Down" aria-label="Player 2 down">▼</button>
       <button id="p2Jump" class="act">JUMP</button>
-      <button id="p2Shoot" class="act">SHOOT</button>
     </div>
   </div>
   <button id="mute" title="Sound on/off (M)">🔊</button>

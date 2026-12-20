@@ -125,7 +125,7 @@ function newPlayer(i) {
     id: i, st: P_STYLE[i], lane, y: LANES[lane], x: i === 0 ? 0 : -50,
     stumble: 0, inv: 0, mouth: 0, sneeze: 0,
     score: 0, combo: 0, bestCombo: 0, meter: 0, boostT: 0, fruitsHit: 0,
-    shootCd: 0, shootHeld: false, btnShoot: 0, shake: 0,
+    shootCd: 0, shootHeld: false, shake: 0,
     aimA: -0.15, aimUpHeld: false, aimDownHeld: false, // 2 players: aim angle (radians, + is down) banner: null, sheepWarned: false,
     done: false, place: 0, time: 0, camX: 0, viewW: VW, aimPt: { x: 0, y: 0 }, target: null,
     // where the unicorn sits on screen; on a tablet Player 1 runs further right, clear of their buttons
@@ -333,7 +333,7 @@ function updatePlayer(p, dt) {
   if (numPlayers === 2) p.aimA = clamp(p.aimA + ((p.aimDownHeld ? 1 : 0) - (p.aimUpHeld ? 1 : 0)) * AIM_SPEED * dt, AIM_MIN, AIM_MAX);
   p.aimPt = numPlayers === 1 ? { x: p.camX + aim.x, y: aim.y } : manualAim(p);
   p.shootCd -= dt;
-  const wantShoot = p.shootHeld || p.btnShoot > 0 || [...shootPointers.values()].includes(p.id);
+  const wantShoot = p.shootHeld || [...shootPointers.values()].includes(p.id);
   if (ctrl && wantShoot && p.shootCd <= 0) shoot(p);
   if (p.boostT > 0) {
     const by = horseBodyY(p);
@@ -1201,7 +1201,7 @@ function bindBtn(id, fn) {
   b.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); initAudio(); fn(); });
 }
 // touch buttons: 1 player uses bUp/bDown/bJump (+ tap to aim and shoot);
-// 2 players each get their own set, with a SHOOT button to hold
+// 2 players each get their own ▲ ▼ JUMP set; they shoot by touching their own half of the screen
 bindBtn('bUp', () => changeLane(players[0], -1));
 bindBtn('bDown', () => changeLane(players[0], 1));
 bindBtn('bJump', () => jump(players[0]));
@@ -1210,14 +1210,6 @@ for (const i of [0, 1]) {
   bindBtn(n + 'Up', () => changeLane(players[i], -1));
   bindBtn(n + 'Down', () => changeLane(players[i], 1));
   bindBtn(n + 'Jump', () => jump(players[i]));
-  const sb = document.getElementById(n + 'Shoot'), held = new Set();
-  const release = e => { if (held.delete(e.pointerId) && players[i]) players[i].btnShoot = held.size; };
-  sb.addEventListener('pointerdown', e => {
-    e.preventDefault(); e.stopPropagation(); initAudio();
-    held.add(e.pointerId); players[i].btnShoot = held.size;
-    try { sb.setPointerCapture(e.pointerId); } catch (err) {}
-  });
-  for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) sb.addEventListener(ev, release);
 }
 
 // Key bindings by e.code (physical key), so both players can share one keyboard.
@@ -1326,8 +1318,8 @@ function helpHTML() {
   else controls = `
     <ul>
       <li><span class="p1"><b>Player 1</b></span> (top half) uses the <span class="p1">pink buttons on the left</span>; <span class="p2"><b>Player 2</b></span> (bottom half) uses the <span class="p2">blue buttons on the right</span>.</li>
-      <li><b>▲ ▼</b> steer between lanes, <b>JUMP</b> jumps, hold <b>SHOOT</b> to keep shooting.</li>
-      <li><b>Aim:</b> touch a spot in your own half of the screen. Capy aims there and shoots. The dotted line shows your aim.</li>
+      <li><b>▲ ▼</b> steer between lanes, <b>JUMP</b> jumps.</li>
+      <li><b>Aim and shoot:</b> touch a spot in your own half of the screen. Capy aims there and shoots. Keep your finger down to keep shooting, and slide it to aim. The dotted line shows your aim.</li>
     </ul>`;
   const goal = two
     ? 'Race your friend and the three animal rivals (Piggy, Froggo and Ducky) to the finish line, about 1100 m. There are 5 racers. The race ends when both players have crossed the line.'
@@ -1354,7 +1346,7 @@ function helpHTML() {
 }
 function openHelp() {
   helpOpen = true;
-  for (const p of players) { p.shootHeld = p.aimUpHeld = p.aimDownHeld = false; p.btnShoot = 0; }
+  for (const p of players) p.shootHeld = p.aimUpHeld = p.aimDownHeld = false;
   shootPointers.clear();
   const touch = isTouch || matchMedia('(pointer:coarse)').matches;
   document.getElementById('helpMode').textContent = (numPlayers === 2 ? '2 players' : '1 player') + ' · ' + (touch ? 'tablet' : 'keyboard');

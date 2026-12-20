@@ -44,7 +44,7 @@ Pick **2 players** on the start menu to race a friend on the same computer. The 
 | Jump | Space | Enter |
 | On a tablet | pink buttons, left side | blue buttons, right side |
 
-Each player tilts Capy's aim with their own keys; a dotted line in your color shows where the bubbles will fly. The mouse is not used in 2-player mode. On a tablet each player has their own ▲ ▼ JUMP and SHOOT buttons, and touching your half of the screen aims at that spot and shoots.
+Each player tilts Capy's aim with their own keys; a dotted line in your color shows where the bubbles will fly. The mouse is not used in 2-player mode. On a tablet or phone each player has their own ▲ ▼ and JUMP buttons, and touching your half of the screen aims at that spot and shoots (keep your finger down to keep shooting).
 
 Either player can splat any fruit. The race ends when both players have crossed the line, and each player whose score makes the high score list enters a name.
 
