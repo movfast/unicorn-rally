@@ -46,7 +46,8 @@ Everything is plain HTML, CSS and JavaScript. There are no libraries and no buil
 - **Rainbow Meter:** splatted fruit fills it. When it's full you get a **Rainbow Dash**: a speed boost that smashes through obstacles.
 - **Sheep 🐑:** a flock covers the whole road, so you have to jump. A clean jump gives +25.
 - **Rocks** make you stumble. **Puddles** slow you down.
-- Finish 1st for ⭐⭐⭐, 2nd for ⭐⭐, and 3rd or 4th for ⭐. Your high score is saved in the browser.
+- Finish 1st for ⭐⭐⭐, 2nd for ⭐⭐, and 3rd or 4th for ⭐.
+- **High score list:** if your score makes the top 10, type your name on the results screen and press Enter. The list is shown on the start menu and results screen, and is saved in your browser (`localStorage`), so it stays on that device and browser only.
 
 ## Project files
 
@@ -55,6 +56,8 @@ unicorn-rally/
 ├── index.html   # page layout, menu and results screens
 ├── style.css    # menu, buttons and layout styles
 ├── game.js      # the whole game: loop, drawing, sounds, input
+├── highscores.js # high score list logic and browser storage
+├── tests/       # tests for the high score logic
 ├── screenshots/ # pictures used in this README
 └── README.md
 ```
@@ -65,6 +68,16 @@ Some useful settings at the top of `game.js`:
 - `BASE_SPEED` / `BOOST_SPEED`: how fast the unicorn runs
 - `JUMP_V` / `GRAV`: jump height and gravity
 - `FRUIT`: points, size, hit points and how often each fruit appears
+
+## Running the tests
+
+The tests use Node's built-in test runner (Node 18 or newer), so there is nothing to install:
+
+```
+node --test
+```
+
+High score settings (list size, name length) are in `CONFIG` at the top of `highscores.js`.
 
 ## Ideas for later
 

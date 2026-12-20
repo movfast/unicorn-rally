@@ -392,7 +392,56 @@ function showResults() {
   document.getElementById('resBest').textContent = score > best ? '🎉 New high score!' : 'High score: ' + best;
   document.getElementById('results').classList.remove('hidden');
   document.getElementById('touch').classList.add('hidden');
+  showHighScoreEntry();
 }
+
+// ================= high score list (logic in highscores.js) =================
+const PLACE_MEDAL = { 1: '🥇', 2: '🥈', 3: '🥉', 4: '4th' };
+function hsStorage() { try { return localStorage; } catch (e) { return null; } }
+function renderHighScores(listId, boxId, highlight) {
+  const list = HighScores.load(hsStorage());
+  const ol = document.getElementById(listId);
+  ol.replaceChildren();
+  list.forEach((e, i) => {
+    const li = document.createElement('li');
+    if (i === highlight) li.className = 'me';
+    // textContent only: player names are never parsed as HTML
+    for (const [cls, text] of [['rk', i + 1 + '.'], ['nm', e.name], ['sc', e.score], ['pl', PLACE_MEDAL[e.place] || '']]) {
+      const span = document.createElement('span'); span.className = cls; span.textContent = text; li.appendChild(span);
+    }
+    ol.appendChild(li);
+  });
+  document.getElementById(boxId).classList.toggle('hidden', list.length === 0);
+}
+let pendingScore = null;
+function showHighScoreEntry() {
+  const form = document.getElementById('hsForm');
+  pendingScore = HighScores.qualifies(HighScores.load(hsStorage()), score)
+    ? { score, place: finalPlace, date: new Date().toISOString().slice(0, 10) } : null;
+  form.classList.toggle('hidden', !pendingScore);
+  renderHighScores('resHsList', 'resHs', -1);
+  if (pendingScore) {
+    const input = document.getElementById('hsName');
+    let lastName = ''; try { lastName = localStorage.getItem('unicornRallyLastName') || ''; } catch (err) {}
+    input.value = lastName; // remember the last name used, so repeat players just press Enter
+    setTimeout(() => { input.focus(); input.select(); }, 50);
+  }
+}
+document.getElementById('hsForm').addEventListener('submit', e => {
+  e.preventDefault();
+  if (!pendingScore) return;
+  const input = document.getElementById('hsName');
+  const name = HighScores.sanitizeName(input.value);
+  const res = HighScores.add(hsStorage(), { ...pendingScore, name });
+  try { localStorage.setItem('unicornRallyLastName', name); } catch (err) {}
+  pendingScore = null;
+  input.blur();
+  document.getElementById('hsForm').classList.add('hidden');
+  renderHighScores('resHsList', 'resHs', res.rank);
+  renderHighScores('menuHsList', 'menuHs', -1);
+  SFX.bonus();
+});
+renderHighScores('menuHsList', 'menuHs', -1);
 
 function update(dt) {
   t += dt;
@@ -940,6 +989,7 @@ bindBtn('bUp', () => changeLane(-1));
 bindBtn('bDown', () => changeLane(1));
 bindBtn('bJump', jump);
 addEventListener('keydown', e => {
+  if (e.target instanceof HTMLInputElement) return; // typing a name: no game shortcuts
   const k = e.key.toLowerCase();
   if ([' ', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) e.preventDefault();
   if (k === 'm') { toggleMute(); return; }

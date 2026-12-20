@@ -26,6 +26,10 @@
       </div>
       <p class="warn">🐑 Jump over the sheep! Hit fruits to fill the Rainbow Meter for a turbo dash 🌈</p><br>
       <button class="btn" id="startBtn">Start race!</button>
+      <div class="hs hidden" id="menuHs">
+        <h3>🏆 High scores</h3>
+        <ol class="hs-list" id="menuHsList"></ol>
+      </div>
     </div>
   </div>
 
@@ -40,6 +44,15 @@
         <div class="stat"><div class="v" id="resTime">0</div><div class="l">Time</div></div>
       </div>
       <p class="best" id="resBest"></p>
+      <form class="hs-entry hidden" id="hsForm" autocomplete="off">
+        <label for="hsName">You made the high score list! Your name:</label>
+        <input id="hsName" type="text" maxlength="12" spellcheck="false" placeholder="Your name">
+        <button class="btn small" type="submit">Save</button>
+      </form>
+      <div class="hs hidden" id="resHs">
+        <h3>🏆 High scores</h3>
+        <ol class="hs-list" id="resHsList"></ol>
+      </div>
       <button class="btn" id="againBtn">Race again!</button>
     </div>
   </div>
@@ -53,6 +66,7 @@
 </div>
 <div id="rotate">Turn your device sideways to play 🦄</div>
 
+<script src="highscores.js"></script>
 <script src="game.js"></script>
 </body>
 </html>
