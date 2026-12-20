@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>High scores · Unicorn Rally</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  /* style.css locks the game page; this page scrolls normally */
+  html, body { height: auto; min-height: 100%; overflow: auto; touch-action: auto; -webkit-user-select: auto; user-select: auto; }
+  body { background: linear-gradient(180deg, #2a2340, #4b2a6b) fixed; min-height: 100vh; color: #4a2a5e; padding: 2em 1em 3em; }
+  .wrap { max-width: 72em; margin: 0 auto; }
+  header { text-align: center; margin-bottom: 1.6em; }
+  header h1 { font-size: clamp(2.2em, 6vw, 3.4em); }
+  header p { color: #f3d9ff; margin: .3em 0 1.2em; }
+  .boards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 32em), 1fr)); gap: 1.2em; }
+  .board { background: #fff8fd; border-radius: 1.2em; border: .25em solid #ffb3dc; padding: 1em 1.2em 1.2em; box-shadow: 0 .6em 2em rgba(0,0,0,.3); }
+  .board h2 { font-size: 1.6em; margin: 0 0 .1em; display: flex; align-items: baseline; justify-content: space-between; gap: .5em; }
+  .board .speed { font-size: .5em; color: #8a6a9a; font-weight: normal; }
+  table { width: 100%; border-collapse: collapse; font-size: .95em; }
+  th { text-align: left; font-size: .8em; color: #8a6a9a; font-weight: normal; padding: .3em .5em; border-bottom: .1em solid #ffd6ea; }
+  td { padding: .35em .5em; }
+  tbody tr:nth-child(odd) { background: #fff0f7; }
+  td.rk { color: #8a6a9a; width: 2.2em; }
+  td.nm { max-width: 9em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  td.sc { color: #c2255c; font-weight: bold; text-align: right; }
+  td.tm, th.tm { text-align: right; }
+  th.sc { text-align: right; }
+  td.pl { text-align: center; }
+  td.dt { color: #8a6a9a; font-size: .85em; white-space: nowrap; }
+  .empty { color: #8a6a9a; text-align: center; padding: 1.4em 0 .6em; }
+  .note { text-align: center; color: #d9c2ea; font-size: .85em; margin-top: 2em; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🏆 Unicorn Rally high scores</h1>
+    <p>Top 10 for each difficulty. Harder levels have faster rivals.</p>
+    <a class="btn" href="index.html" style="text-decoration:none;display:inline-block">🦄 Back to the race</a>
+  </header>
+  <div class="boards" id="boards"></div>
+  <p class="note">Scores are saved in this browser only.</p>
+</div>
+
+<script src="highscores.js"></script>
+<script>
+(function () {
+  const MEDAL = { 1: '🥇', 2: '🥈', 3: '🥉', 4: '4th', 5: '5th' };
+  let storage = null; try { storage = localStorage; } catch (e) {}
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  const boards = document.getElementById('boards');
+
+  HighScores.DIFFICULTIES.forEach(d => {
+    const list = HighScores.load(storage, d.id);
+    const card = el('section', 'board');
+    const h = el('h2', null, d.label);
+    h.appendChild(el('span', 'speed', 'Rival speed ×' + d.rivalSpeed.toFixed(2)));
+    card.appendChild(h);
+    if (!list.length) {
+      card.appendChild(el('p', 'empty', 'No scores yet. Be the first!'));
+    } else {
+      const table = el('table');
+      const head = el('tr');
+      [['', '#'], ['', 'Name'], ['sc', 'Score'], ['tm', 'Time'], ['', 'Place'], ['', 'Date']].forEach(([c, t]) => head.appendChild(el('th', c, t)));
+      table.appendChild(el('thead')).appendChild(head);
+      const body = table.appendChild(el('tbody'));
+      list.forEach((e, i) => {
+        const tr = el('tr');
+        // textContent only: player names are never parsed as HTML
+        [['rk', i + 1 + '.'], ['nm', e.name], ['sc', e.score], ['tm', HighScores.formatTime(e.time)],
+         ['pl', MEDAL[e.place] || ''], ['dt', e.date]].forEach(([c, t]) => tr.appendChild(el('td', c, t)));
+        body.appendChild(tr);
+      });
+      card.appendChild(table);
+    }
+    boards.appendChild(card);
+  });
+})();
+</script>
+</body>
+</html>
