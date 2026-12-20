@@ -4,6 +4,17 @@ A cartoon racing game for the browser. You steer a rainbow unicorn down a countr
 
 Everything is plain HTML, CSS and JavaScript. There are no libraries and no build step.
 
+![Racing through the meadow while Capy shoots fruit](screenshots/gameplay.png)
+
+## Screenshots
+
+| | |
+|---|---|
+| ![Start menu](screenshots/menu.png) | ![Jumping over a flock of sheep](screenshots/sheep-jump.png) |
+| **Start menu** | **Jump over the sheep!** |
+| ![Rainbow Dash boost](screenshots/rainbow-dash.png) | ![Results screen](screenshots/results.png) |
+| **Rainbow Dash** | **Results with stars** |
+
 ## Play it
 
 **Locally:** open `index.html` in any modern browser (Chrome, Firefox, Edge or Safari).
@@ -44,6 +55,7 @@ unicorn-rally/
 ├── index.html   # page layout, menu and results screens
 ├── style.css    # menu, buttons and layout styles
 ├── game.js      # the whole game: loop, drawing, sounds, input
+├── screenshots/ # pictures used in this README
 └── README.md
 ```
 
