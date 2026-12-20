@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Unicorn Rally</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game"></canvas>
+
+  <div id="menu" class="panel">
+    <div class="card">
+      <h1>Unicorn Rally</h1>
+      <p class="sub">Capy the capybara rides your unicorn and spits pink bubbles at fruit!</p>
+      <div class="grid">
+        <div><b>Steer:</b> ↑ ↓ or W / S</div>
+        <div><b>Jump:</b> Space</div>
+        <div><b>Shoot:</b> click or hold the mouse (or F)</div>
+        <div><b>On a tablet:</b> tap to shoot, buttons to steer and jump</div>
+      </div>
+      <div class="fruits">
+        <span>🍎 10</span><span>🍌 15 (fast!)</span><span>🍓 20</span><span>🍉 30 (2 hits)</span><span>⭐ Golden 100</span><span>🌶️ Don't shoot!</span>
+      </div>
+      <p class="warn">🐑 Jump over the sheep! Hit fruits to fill the Rainbow Meter for a turbo dash 🌈</p><br>
+      <button class="btn" id="startBtn">Start race!</button>
+    </div>
+  </div>
+
+  <div id="results" class="panel hidden">
+    <div class="card">
+      <h2 id="resTitle">You finished 1st!</h2>
+      <div class="stars" id="resStars"></div>
+      <div class="stats">
+        <div class="stat"><div class="v" id="resScore">0</div><div class="l">Score</div></div>
+        <div class="stat"><div class="v" id="resFruits">0</div><div class="l">Fruits splatted</div></div>
+        <div class="stat"><div class="v" id="resCombo">0</div><div class="l">Best combo</div></div>
+        <div class="stat"><div class="v" id="resTime">0</div><div class="l">Time</div></div>
+      </div>
+      <p class="best" id="resBest"></p>
+      <button class="btn" id="againBtn">Race again!</button>
+    </div>
+  </div>
+
+  <div id="touch" class="hidden">
+    <button id="bUp">▲</button>
+    <button id="bDown">▼</button>
+    <button id="bJump">JUMP</button>
+  </div>
+  <button id="mute" title="Sound on/off (M)">🔊</button>
+</div>
+<div id="rotate">Turn your device sideways to play 🦄</div>
+
+<script src="game.js"></script>
+</body>
+</html>
