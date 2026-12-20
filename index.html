@@ -15,21 +15,37 @@
     <div class="card">
       <h1>Unicorn Rally</h1>
       <p class="sub">Capy the capybara rides your unicorn and spits pink bubbles at fruit!</p>
-      <div class="grid">
+      <div class="grid" id="controls1">
         <div><b>Steer:</b> ↑ ↓ or W / S</div>
         <div><b>Jump:</b> Space</div>
         <div><b>Shoot:</b> click or hold the mouse (or F)</div>
         <div><b>On a tablet:</b> tap to shoot, buttons to steer and jump</div>
       </div>
+      <div class="grid two hidden" id="controls2">
+        <div><b class="p1">Player 1</b> (top)<br>Steer W / S · Shoot D<br>Aim Q / E · Jump Space</div>
+        <div><b class="p2">Player 2</b> (bottom)<br>Steer ↑ ↓ · Shoot →<br>Aim , / . · Jump Enter</div>
+        <div class="span">Hold the aim keys to tilt the dotted aim line up or down. Don't hit the chilies!</div>
+        <div class="span"><b>On a tablet:</b> Player 1 uses the pink buttons on the left, Player 2 the blue buttons on the right. Touch your half of the screen to aim and shoot.</div>
+      </div>
       <div class="fruits">
         <span>🍎 10</span><span>🍌 15 (fast!)</span><span>🍓 20</span><span>🍉 30 (2 hits)</span><span>⭐ Golden 100</span><span>🌶️ Don't shoot!</span>
       </div>
       <p class="warn">🐑 Jump over the sheep! Hit fruits to fill the Rainbow Meter for a turbo dash 🌈</p><br>
+      <div class="diff-row">
+        <span class="diff-label">Players</span>
+        <div class="diff" id="modePick" role="radiogroup" aria-label="Number of players"></div>
+      </div>
+      <div class="diff-row">
+        <span class="diff-label">Difficulty</span>
+        <div class="diff" id="diffPick" role="radiogroup" aria-label="Difficulty"></div>
+        <span class="diff-hint">Harder = faster rivals</span>
+      </div>
       <button class="btn" id="startBtn">Start race!</button>
       <div class="hs hidden" id="menuHs">
         <h3>🏆 High scores</h3>
         <ol class="hs-list" id="menuHsList"></ol>
       </div>
+      <a class="hs-link" href="highscores.html">See all high scores →</a>
     </div>
   </div>
 
@@ -37,15 +53,20 @@
     <div class="card">
       <h2 id="resTitle">You finished 1st!</h2>
       <div class="stars" id="resStars"></div>
-      <div class="stats">
+      <p class="diff-tag" id="resDiff"></p>
+      <div class="stats" id="resStats">
         <div class="stat"><div class="v" id="resScore">0</div><div class="l">Score</div></div>
         <div class="stat"><div class="v" id="resFruits">0</div><div class="l">Fruits splatted</div></div>
         <div class="stat"><div class="v" id="resCombo">0</div><div class="l">Best combo</div></div>
         <div class="stat"><div class="v" id="resTime">0</div><div class="l">Time</div></div>
       </div>
+      <table class="res2p hidden" id="res2p">
+        <thead><tr><th></th><th>Place</th><th>Score</th><th>Fruits</th><th>Best combo</th><th>Time</th></tr></thead>
+        <tbody id="res2pBody"></tbody>
+      </table>
       <p class="best" id="resBest"></p>
       <form class="hs-entry hidden" id="hsForm" autocomplete="off">
-        <label for="hsName">You made the high score list! Your name:</label>
+        <label for="hsName" id="hsLabel">You made the high score list! Your name:</label>
         <input id="hsName" type="text" maxlength="12" spellcheck="false" placeholder="Your name">
         <button class="btn small" type="submit">Save</button>
       </form>
@@ -54,13 +75,29 @@
         <ol class="hs-list" id="resHsList"></ol>
       </div>
       <button class="btn" id="againBtn">Race again!</button>
+      <p><a class="hs-link" href="highscores.html">See all high scores →</a></p>
     </div>
   </div>
 
   <div id="touch" class="hidden">
-    <button id="bUp">▲</button>
-    <button id="bDown">▼</button>
-    <button id="bJump">JUMP</button>
+    <div class="tset one">
+      <button id="bUp">▲</button>
+      <button id="bDown">▼</button>
+      <button id="bJump">JUMP</button>
+    </div>
+    <!-- 2 players: each player gets their own buttons, Player 1 left (top half), Player 2 right (bottom half) -->
+    <div class="tset p1">
+      <button id="p1Up" aria-label="Player 1 up">▲</button>
+      <button id="p1Down" aria-label="Player 1 down">▼</button>
+      <button id="p1Jump" class="act">JUMP</button>
+      <button id="p1Shoot" class="act">SHOOT</button>
+    </div>
+    <div class="tset p2">
+      <button id="p2Up" aria-label="Player 2 up">▲</button>
+      <button id="p2Down" aria-label="Player 2 down">▼</button>
+      <button id="p2Jump" class="act">JUMP</button>
+      <button id="p2Shoot" class="act">SHOOT</button>
+    </div>
   </div>
   <button id="mute" title="Sound on/off (M)">🔊</button>
 </div>
